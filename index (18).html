@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Информатика, 9 класс — Этапы компьютерного моделирования. Практическая работа № 6 (08.12.2026)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #dbeafe;
+      --secondary: #0f766e;
+      --secondary-light: #ccfbf1;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --purple: #6d28d9;
+      --purple-light: #ede9fe;
+      --success: #15803d;
+      --success-light: #dcfce7;
+      --danger: #b91c1c;
+      --danger-light: #fee2e2;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.56;
+      font-size: 16px;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .lesson-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 52%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .lesson-header h1 {
+      font-size: clamp(19px, 3.8vw, 26px);
+      line-height: 1.3;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lesson-subtitle {
+      font-size: 14px;
+      color: #dbeafe;
+    }
+
+    /* Progress bar */
+    .progress-wrapper {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, #1d4ed8, #0f766e);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tab-btn {
+      min-height: 52px;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn small {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .tab-btn.active small {
+      color: var(--primary);
+    }
+
+    .tab-btn.done {
+      border-color: #93c5fd;
+    }
+
+    /* Stage panels */
+    .stage-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .stage-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      color: var(--text);
+      margin: 14px 0 8px;
+    }
+
+    .card p {
+      margin-bottom: 10px;
+    }
+
+    .card ul, .card ol {
+      padding-left: 22px;
+      margin-bottom: 12px;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 14px;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+    }
+
+    .callout {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    .callout-info {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    /* Mind Map */
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .mm-node {
+      min-height: 52px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .mm-node:hover, .mm-node.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .mm-detail-box {
+      background: #f8fafc;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .mm-detail-box h4 {
+      color: var(--primary-dark);
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #e2e8f0;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* SVG & Lab Controls */
+    .svg-stage {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+
+    .svg-stage svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .step-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .step-chip {
+      min-height: 46px;
+      padding: 8px 15px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .step-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .lab-panel {
+      display: none;
+    }
+
+    .lab-panel.active {
+      display: block;
+    }
+
+    .sim-box {
+      background: #f8fafc;
+      border: 1.5px solid #93c5fd;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 8px;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .metric-tile {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .metric-tile .m-lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .metric-tile .m-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 2px;
+    }
+
+    .range-slider {
+      width: 100%;
+      height: 32px;
+      accent-color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .stage-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Practice Tasks */
+    .seq-pool, .seq-result {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .seq-btn {
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .seq-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .seq-selected-item {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      border: 1.5px solid var(--primary);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .sort-item {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sort-item-text {
+      font-weight: 600;
+      font-size: 15px;
+      flex: 1 1 250px;
+    }
+
+    .sort-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .choice-pill {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .choice-pill.picked {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .calc-field select, .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 15px;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .feedback-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .feedback-box.err {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+
+    /* Quiz */
+    .quiz-question {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: var(--surface-alt);
+    }
+
+    .quiz-question h4 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .option-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .q-explain {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .q-explain.correct {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .q-explain.wrong {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    /* Result Certificate */
+    .result-card {
+      display: none;
+      border: 3px solid var(--primary);
+      border-radius: 16px;
+      padding: 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      margin-top: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-card.visible {
+      display: block;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 22px;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+
+    .grade-5 { background: #dcfce7; color: #15803d; border: 2px solid #22c55e; }
+    .grade-4 { background: #dbeafe; color: #1d4ed8; border: 2px solid #3b82f6; }
+    .grade-3 { background: #fef3c7; color: #b45309; border: 2px solid #f59e0b; }
+    .grade-2 { background: #fee2e2; color: #b91c1c; border: 2px solid #ef4444; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="lesson-header">
+      <div class="meta-badges">
+        <span class="badge">Предмет: Информатика</span>
+        <span class="badge">9 класс</span>
+        <span class="badge">Дата создания: 08.12.2026</span>
+        <span class="badge">Время: 45 минут</span>
+      </div>
+      <h1>Этапы компьютерного моделирования. Практическая работа № 6. Работа с готовыми компьютерными моделями из различных предметных областей</h1>
+      <p class="lesson-subtitle">Интерактивный практикум: изучите 5 этапов моделирования, проведите виртуальные эксперименты в 3 готовых моделях (физика, биология, экономика), заполните лабораторный отчёт и получите оценку.</p>
+    </header>
+
+    <!-- Progress -->
+    <div class="progress-wrapper">
+      <div class="progress-top">
+        <span id="stageLabel">Этап 1 из 4: 5 этапов компьютерного моделирования</span>
+        <span id="progressPercent">25%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Stage Navigation -->
+    <nav class="nav-tabs" aria-label="Этапы урока">
+      <button class="tab-btn active" data-stage="1" onclick="goToStage(1)">
+        <span>1. Этапы моделирования</span>
+        <small>Теория и цикл (10 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="2" onclick="goToStage(2)">
+        <span>2. Практическая № 6</span>
+        <small>3 готовые модели (15 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="3" onclick="goToStage(3)">
+        <span>3. Практикум-отчёт</span>
+        <small>3 тренажёра (10 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="4" onclick="goToStage(4)">
+        <span>4. Самоконтроль</span>
+        <small>Итоговый тест (10 мин)</small>
+      </button>
+    </nav>
+
+    <!-- STAGE 1 -->
+    <section class="stage-panel active" id="stage-1">
+      <div class="card">
+        <h2>1. Зачем нужно компьютерное моделирование?</h2>
+        <p><strong>Компьютерное моделирование</strong> — это исследование объектов, явлений и процессов с помощью программных моделей, воспроизводящих их поведение на ЭВМ.</p>
+        <p>Компьютерный эксперимент незаменим, когда натурный (реальный) эксперимент <strong>опасен</strong> (авария на АЭС, краш-тест автомобиля), <strong>слишком дорог</strong> (запуск ракеты), <strong>слишком долог</strong> (изменение климата, смена поколений в экосистеме) или <strong>физически невозможен</strong> (столкновение галактик).</p>
+
+        <!-- SVG Cycle of 5 Stages -->
+        <div class="svg-stage">
+          <svg viewBox="0 0 760 225" width="760" height="225" role="img" aria-label="Схема 5 этапов компьютерного моделирования с обратной связью">
+            <defs>
+              <marker id="ar1" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+                <polygon points="0 0, 8 3.5, 0 7" fill="#334155"/>
+              </marker>
+              <marker id="arRed" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+                <polygon points="0 0, 8 3.5, 0 7" fill="#dc2626"/>
+              </marker>
+            </defs>
+
+            <rect x="14" y="34" width="132" height="68" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="80" y="56" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">1. Постановка</text>
+            <text x="80" y="72" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">задачи</text>
+            <text x="80" y="90" text-anchor="middle" fill="#475569" font-size="10">Цель и объект</text>
+
+            <line x1="146" y1="68" x2="164" y2="68" stroke="#334155" stroke-width="2" marker-end="url(#ar1)"/>
+
+            <rect x="166" y="34" width="132" height="68" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+            <text x="232" y="56" text-anchor="middle" fill="#115e59" font-size="12" font-weight="bold">2. Разработка</text>
+            <text x="232" y="72" text-anchor="middle" fill="#115e59" font-size="12" font-weight="bold">модели</text>
+            <text x="232" y="90" text-anchor="middle" fill="#475569" font-size="10">Формализация</text>
+
+            <line x1="298" y1="68" x2="316" y2="68" stroke="#334155" stroke-width="2" marker-end="url(#ar1)"/>
+
+            <rect x="318" y="34" width="132" height="68" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+            <text x="384" y="56" text-anchor="middle" fill="#4c1d95" font-size="12" font-weight="bold">3. Компьютерная</text>
+            <text x="384" y="72" text-anchor="middle" fill="#4c1d95" font-size="12" font-weight="bold">реализация</text>
+            <text x="384" y="90" text-anchor="middle" fill="#475569" font-size="10">Код, ЭТ, САПР</text>
+
+            <line x1="450" y1="68" x2="468" y2="68" stroke="#334155" stroke-width="2" marker-end="url(#ar1)"/>
+
+            <rect x="470" y="34" width="132" height="68" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="536" y="56" text-anchor="middle" fill="#92400e" font-size="12" font-weight="bold">4. Компьютерный</text>
+            <text x="536" y="72" text-anchor="middle" fill="#92400e" font-size="12" font-weight="bold">эксперимент</text>
+            <text x="536" y="90" text-anchor="middle" fill="#475569" font-size="10">Тест и прогоны</text>
+
+            <line x1="602" y1="68" x2="620" y2="68" stroke="#334155" stroke-width="2" marker-end="url(#ar1)"/>
+
+            <rect x="622" y="34" width="124" height="68" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+            <text x="684" y="56" text-anchor="middle" fill="#14532d" font-size="12" font-weight="bold">5. Анализ</text>
+            <text x="684" y="72" text-anchor="middle" fill="#14532d" font-size="12" font-weight="bold">результатов</text>
+            <text x="684" y="90" text-anchor="middle" fill="#475569" font-size="10">Адекватность</text>
+
+            <!-- Feedback loop -->
+            <polyline points="684,102 684,174 232,174 232,106" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arRed)"/>
+            <rect x="330" y="158" width="250" height="28" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+            <text x="455" y="176" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="bold">Модель неадекватна? &rarr; Корректировка!</text>
+
+            <text x="684" y="206" text-anchor="middle" fill="#15803d" font-size="12" font-weight="bold">Адекватна &rArr; Ответ получен</text>
+          </svg>
+        </div>
+
+        <div class="callout-info">
+          <strong>Интерактивная ментальная карта:</strong> нажимайте на каждый этап ниже, чтобы раскрыть его содержание и ключевые термины.
+        </div>
+
+        <div class="mindmap-grid" id="mindmapNodes">
+          <button class="mm-node selected" onclick="selectMindNode(0, this)">
+            <span>Этап 1. Постановка задачи</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(1, this)">
+            <span>Этап 2. Разработка модели</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(2, this)">
+            <span>Этап 3. Компьютерная модель</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(3, this)">
+            <span>Этап 4. Компьютерный эксперимент</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(4, this)">
+            <span>Этап 5. Анализ и корректировка</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(5, this)">
+            <span>Адекватность и верификация</span>
+            <span>&#9662;</span>
+          </button>
+        </div>
+
+        <div class="mm-detail-box" id="mmDetailBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Примеры компьютерных моделей в разных предметных областях</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Предметная область</th>
+                <th>Исследуемый процесс / объект</th>
+                <th>Входные параметры</th>
+                <th>Что вычисляет модель</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Физика</strong></td>
+                <td>Движение тела, брошенного под углом к горизонту</td>
+                <td>Начальная скорость <code>v<sub>0</sub></code>, угол броска <code>&alpha;</code>, ускорение <code>g</code></td>
+                <td>Траектория полёта, максимальная высота <code>H</code>, дальность <code>L</code>, время <code>T</code></td>
+              </tr>
+              <tr>
+                <td><strong>Биология и экология</strong></td>
+                <td>Изменение численности популяции в ограниченной среде</td>
+                <td>Начальная численность <code>N<sub>0</sub></code>, скорость размножения <code>r</code>, ёмкость среды <code>K</code></td>
+                <td>График роста и стабилизации численности по поколениям (логистическая кривая)</td>
+              </tr>
+              <tr>
+                <td><strong>Экономика и финансы</strong></td>
+                <td>Накопление капитала на банковском вкладе</td>
+                <td>Начальный вклад <code>S<sub>0</sub></code>, процентная ставка <code>p%</code>, срок <code>t</code> лет</td>
+                <td>Итоговая сумма и сравнение доходности простых и сложных процентов</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <span></span>
+        <button class="btn btn-primary" onclick="goToStage(2)">Перейти к этапу 2: Практическая работа № 6 (3 модели) &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 2: PRACTICAL WORK #6 -->
+    <section class="stage-panel" id="stage-2">
+      <div class="card">
+        <h2>Практическая работа № 6. Исследование готовых компьютерных моделей</h2>
+        <p><strong>Цель работы:</strong> освоить методику проведения компьютерного эксперимента на готовых интерактивных моделях из трёх предметных областей (<strong>физика</strong>, <strong>биология</strong>, <strong>экономика</strong>), выявить закономерности и зафиксировать результаты для лабораторного отчёта на Этапе 3.</p>
+
+        <div class="step-controls" id="labTabs">
+          <button class="step-chip active" onclick="openLab('phys', this)">Модель 1: Физика (Баллистика)</button>
+          <button class="step-chip" onclick="openLab('bio', this)">Модель 2: Биология (Популяция)</button>
+          <button class="step-chip" onclick="openLab('econ', this)">Модель 3: Экономика (Вклад)</button>
+        </div>
+
+        <!-- MODEL 1: PHYSICS -->
+        <div class="lab-panel active" id="lab-phys">
+          <div class="sim-box">
+            <h3 style="margin-top: 0; color: #1e3a8a;">Физическая модель: Полёт тела под углом к горизонту (без сопротивления воздуха, g = 10 м/с&sup2;)</h3>
+            <p style="font-size: 14px;">Формулы модели: <code>T = (2&middot;v<sub>0</sub>&middot;sin &alpha;) / g</code>; &nbsp; <code>H = (v<sub>0</sub><sup>2</sup>&middot;sin<sup>2</sup> &alpha;) / (2g)</code>; &nbsp; <code>L = (v<sub>0</sub><sup>2</sup>&middot;sin 2&alpha;) / g</code>.</p>
+
+            <div class="calc-grid">
+              <div class="calc-field">
+                <label for="physV0">Начальная скорость v<sub>0</sub>: <strong id="physV0Val">20</strong> м/с</label>
+                <input type="range" id="physV0" class="range-slider" min="10" max="40" step="5" value="20" oninput="runPhysModel()">
+              </div>
+              <div class="calc-field">
+                <label for="physAng">Угол броска &alpha;: <strong id="physAngVal">45</strong>&deg;</label>
+                <input type="range" id="physAng" class="range-slider" min="15" max="75" step="5" value="45" oninput="runPhysModel()">
+              </div>
+            </div>
+
+            <div class="metrics-row">
+              <div class="metric-tile"><div class="m-lbl">Дальность полёта L</div><div class="m-val" id="physL">40,0 м</div></div>
+              <div class="metric-tile"><div class="m-lbl">Макс. высота H</div><div class="m-val" id="physH">10,0 м</div></div>
+              <div class="metric-tile"><div class="m-lbl">Время полёта T</div><div class="m-val" id="physT">2,83 с</div></div>
+            </div>
+
+            <div class="svg-stage" id="physSvgBox" style="margin-bottom: 10px;"></div>
+
+            <div class="callout" style="margin-bottom: 0;">
+              <strong>Задание эксперимента 1:</strong> зафиксируйте <code>v<sub>0</sub> = 20 м/с</code> и поочерёдно проверьте углы <code>30&deg;</code>, <code>45&deg;</code> и <code>60&deg;</code>. При каком угле дальность полёта максимальна и чему она равна? Заметили ли вы, что при <code>30&deg;</code> и <code>60&deg;</code> дальность одинакова?
+            </div>
+          </div>
+        </div>
+
+        <!-- MODEL 2: BIOLOGY -->
+        <div class="lab-panel" id="lab-bio">
+          <div class="sim-box">
+            <h3 style="margin-top: 0; color: #115e59;">Биологическая модель: Рост популяции с учётом ёмкости среды (логистическая модель)</h3>
+            <p style="font-size: 14px;">Формула перехода к следующему поколению: <code>N<sub>t+1</sub> = N<sub>t</sub> + r &middot; N<sub>t</sub> &middot; (1 &minus; N<sub>t</sub> / K)</code>, где <strong>K</strong> — предельная ёмкость среды (максимальное число особей, которое может прокормить территория).</p>
+
+            <div class="calc-grid">
+              <div class="calc-field">
+                <label for="bioN0">Начальная численность N<sub>0</sub>: <strong id="bioN0Val">50</strong> особей</label>
+                <input type="range" id="bioN0" class="range-slider" min="20" max="200" step="10" value="50" oninput="runBioModel()">
+              </div>
+              <div class="calc-field">
+                <label for="bioR">Скорость роста r: <strong id="bioRVal">0.5</strong></label>
+                <input type="range" id="bioR" class="range-slider" min="0.2" max="1.0" step="0.1" value="0.5" oninput="runBioModel()">
+              </div>
+              <div class="calc-field">
+                <label for="bioK">Ёмкость среды K: <strong id="bioKVal">500</strong> особей</label>
+                <input type="range" id="bioK" class="range-slider" min="200" max="800" step="100" value="500" oninput="runBioModel()">
+              </div>
+            </div>
+
+            <div class="metrics-row">
+              <div class="metric-tile"><div class="m-lbl">Через 5 поколений</div><div class="m-val" id="bioN5">0</div></div>
+              <div class="metric-tile"><div class="m-lbl">Через 10 поколений</div><div class="m-val" id="bioN10">0</div></div>
+              <div class="metric-tile"><div class="m-lbl">Через 15 поколений</div><div class="m-val" id="bioN15">0</div></div>
+            </div>
+
+            <div class="svg-stage" id="bioSvgBox" style="margin-bottom: 10px;"></div>
+
+            <div class="callout" style="margin-bottom: 0;">
+              <strong>Задание эксперимента 2:</strong> изменяйте ёмкость среды <code>K</code> (например, 300, 500, 700) и начальное число <code>N<sub>0</sub></code>. К какому предельному значению всегда стремится и стабилизируется численность популяции со временем?
+            </div>
+          </div>
+        </div>
+
+        <!-- MODEL 3: ECONOMICS -->
+        <div class="lab-panel" id="lab-econ">
+          <div class="sim-box">
+            <h3 style="margin-top: 0; color: #4c1d95;">Экономическая модель: Простые и сложные проценты по банковскому вкладу</h3>
+            <p style="font-size: 14px;"><strong>Простые проценты:</strong> <code>S<sub>прост</sub> = S<sub>0</sub> &middot; (1 + p&middot;t / 100)</code>. &nbsp; <strong>Сложные (капитализация):</strong> <code>S<sub>сложн</sub> = S<sub>0</sub> &middot; (1 + p / 100)<sup>t</sup></code>.</p>
+
+            <div class="calc-grid">
+              <div class="calc-field">
+                <label for="econS0">Начальный вклад S<sub>0</sub>: <strong id="econS0Val">10000</strong> руб.</label>
+                <input type="range" id="econS0" class="range-slider" min="5000" max="50000" step="5000" value="10000" oninput="runEconModel()">
+              </div>
+              <div class="calc-field">
+                <label for="econP">Годовая ставка p: <strong id="econPVal">10</strong>%</label>
+                <input type="range" id="econP" class="range-slider" min="5" max="20" step="1" value="10" oninput="runEconModel()">
+              </div>
+              <div class="calc-field">
+                <label for="econT">Срок вклада t: <strong id="econTVal">5</strong> лет</label>
+                <input type="range" id="econT" class="range-slider" min="1" max="10" step="1" value="5" oninput="runEconModel()">
+              </div>
+            </div>
+
+            <div class="metrics-row">
+              <div class="metric-tile"><div class="m-lbl">Простые проценты</div><div class="m-val" id="econSimple">15 000 &#8381;</div></div>
+              <div class="metric-tile"><div class="m-lbl">Сложные проценты</div><div class="m-val" id="econComp" style="color:#15803d;">16 105 &#8381;</div></div>
+              <div class="metric-tile"><div class="m-lbl">Выгода капитализации</div><div class="m-val" id="econDiff" style="color:#b45309;">+1 105 &#8381;</div></div>
+            </div>
+
+            <div class="svg-stage" id="econSvgBox" style="margin-bottom: 10px;"></div>
+
+            <div class="callout" style="margin-bottom: 0;">
+              <strong>Задание эксперимента 3:</strong> установите вклад <code>10 000 руб.</code> под <code>10%</code> на <code>2 года</code>. Запишите сумму по простым и сложным процентам — эти данные понадобятся вам в отчёте на Этапе 3!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(1)">&larr; Назад к этапам моделирования</button>
+        <button class="btn btn-primary" onclick="goToStage(3)">Перейти к этапу 3: Практикум-отчёт &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 3 -->
+    <section class="stage-panel" id="stage-3">
+      <!-- Practice 1: Sequence -->
+      <div class="card">
+        <h2>Тренажёр 1. Последовательность 5 этапов компьютерного моделирования</h2>
+        <p>Нажимайте на этапы в правильном технологическом порядке — от формулировки цели до оценки результатов:</p>
+        <div class="seq-pool" id="seqPool"></div>
+        <h3>Выбранная последовательность:</h3>
+        <div class="seq-result" id="seqResult">
+          <p style="color: #64748b; font-size: 14px;">Пока не выбрано ни одного этапа. Нажмите на первый шаг выше.</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
+          <button class="btn btn-primary" onclick="checkSeqTask()">Проверить порядок</button>
+          <button class="btn btn-secondary" onclick="resetSeqTask()">Сбросить</button>
+        </div>
+        <div class="feedback-box" id="seqFeedback"></div>
+      </div>
+
+      <!-- Practice 2: Match Researcher Actions to Stages -->
+      <div class="card">
+        <h2>Тренажёр 2. Сопоставление действий исследователя с этапами моделирования</h2>
+        <p>Определите, на каком этапе компьютерного моделирования выполняется каждое из 5 действий:</p>
+        <div id="sortContainer"></div>
+        <button class="btn btn-primary" onclick="checkSortTask()">Проверить распределение</button>
+        <div class="feedback-box" id="sortFeedback"></div>
+      </div>
+
+      <!-- Practice 3: Lab Report for Practical Work #6 -->
+      <div class="card">
+        <h2>Тренажёр 3. Лабораторный отчёт по Практической работе № 6</h2>
+        <p>Внесите выводы, полученные вами в ходе компьютерных экспериментов с тремя моделями на Этапе 2 (при необходимости можно вернуться на Этап 2 и проверить параметры):</p>
+
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="repPhys">1. Физика: при каком угле броска (в градусах) дальность полёта максимальна?</label>
+            <select id="repPhys">
+              <option value="">-- Выберите угол --</option>
+              <option value="30">30&deg;</option>
+              <option value="45">45&deg;</option>
+              <option value="60">60&deg;</option>
+              <option value="75">75&deg;</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="repBio">2. Биология: к какому параметру модели стабилизируется численность популяции со временем?</label>
+            <select id="repBio">
+              <option value="">-- Выберите ответ --</option>
+              <option value="zero">Всегда падает до 0</option>
+              <option value="K">К ёмкости среды K</option>
+              <option value="inf">Растёт до бесконечности</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="repEcon">3. Экономика: сумма вклада 10 000 руб. под 10% за 2 года со СЛОЖНЫМИ процентами (руб.):</label>
+            <input type="text" id="repEcon" class="text-input" placeholder="Введите число (руб.)">
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="checkReportTask()">Проверить отчёт по ПР № 6</button>
+        <div class="feedback-box" id="reportFeedback"></div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(2)">&larr; Назад к моделям ПР № 6</button>
+        <button class="btn btn-primary" onclick="goToStage(4)">Перейти к этапу 4: Итоговый тест &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 4 -->
+    <section class="stage-panel" id="stage-4">
+      <div class="card">
+        <h2>Итоговый самоконтроль по теме урока и Практической работе № 6</h2>
+        <p>Ответьте на 7 вопросов, чтобы проверить знания и получить итоговую школьную отметку.</p>
+
+        <div class="calc-grid" style="margin-bottom: 16px;">
+          <div class="calc-field">
+            <label for="studentName">Фамилия и имя ученика (по желанию):</label>
+            <input type="text" id="studentName" class="text-input" placeholder="Например: Козлов Иван">
+          </div>
+          <div class="calc-field">
+            <label for="studentClass">Класс:</label>
+            <input type="text" id="studentClass" class="text-input" value="9 класс">
+          </div>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+          <button class="btn btn-success" onclick="gradeQuiz()">Завершить тест и получить оценку</button>
+          <button class="btn btn-secondary" onclick="resetQuiz()">Очистить ответы</button>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="result-card" id="resultCard">
+          <h2>Результат прохождения урока</h2>
+          <p><strong>Предмет:</strong> Информатика &bull; <span id="resClass">9 класс</span></p>
+          <p><strong>Тема урока:</strong> Этапы компьютерного моделирования. Практическая работа № 6</p>
+          <p><strong>Дата создания урока:</strong> 08.12.2026</p>
+          <p id="resStudentRow" style="display: none;"><strong>Ученик:</strong> <span id="resStudentName"></span></p>
+          <hr style="border: none; border-top: 1px solid #cbd5e1; margin: 12px 0;">
+          <p><strong>Выполнение практикума и отчёта:</strong> <span id="resPracticeStatus">0 из 3 тренажёров</span></p>
+          <p><strong>Результат итогового теста:</strong> <span id="resScoreText">0 из 7 (0%)</span></p>
+          <div id="resGradeBadge" class="grade-badge grade-5">Оценка: 5 (Отлично)</div>
+          <p style="font-size: 14px; color: #475569; margin-top: 8px;">Совет: сделайте скриншот этого окна и отправьте преподавателю для выставления оценки в журнал.</p>
+          <div style="margin-top: 14px;">
+            <button class="btn btn-primary" onclick="resetQuiz()">Пройти тест заново</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(3)">&larr; Назад к практикуму</button>
+        <span></span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Stage Navigation
+    const stageTitles = {
+      1: "Этап 1 из 4: 5 этапов компьютерного моделирования",
+      2: "Этап 2 из 4: Практическая работа № 6 — 3 компьютерные модели",
+      3: "Этап 3 из 4: Практикум и лабораторный отчёт (3 тренажёра)",
+      4: "Этап 4 из 4: Итоговый самоконтроль и оценка"
+    };
+
+    function goToStage(num) {
+      document.querySelectorAll('.stage-panel').forEach(function(p) {
+        p.classList.remove('active');
+      });
+      document.getElementById('stage-' + num).classList.add('active');
+
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        var s = Number(btn.getAttribute('data-stage'));
+        btn.classList.toggle('active', s === num);
+        if (s < num) btn.classList.add('done');
+      });
+
+      document.getElementById('stageLabel').textContent = stageTitles[num];
+      document.getElementById('progressPercent').textContent = (num * 25) + '%';
+      document.getElementById('progressFill').style.width = (num * 25) + '%';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Stage 1: Mind Map Data
+    const mindNodesData = [
+      {
+        title: "Этап 1. Постановка задачи",
+        body: "<p>Исследователь чётко формулирует <strong>описание задачи</strong>, <strong>цель моделирования</strong> и выполняет <strong>анализ объекта</strong>.</p><ul><li>Выделяются <em>существенные свойства</em> (входные параметры, влияющие на результат) и отбрасываются несущественные детали (например, цвет снаряда при расчёте его траектории).</li></ul>"
+      },
+      {
+        title: "Этап 2. Разработка информационной модели (формализация)",
+        body: "<p>Построенная описательная модель переводится на строгий формальный язык:</p><ul><li><strong>Математическая модель:</strong> формулы, уравнения, неравенства и функциональные зависимости;</li><li><strong>Графовая или табличная модель:</strong> схемы связей, матрицы, таблицы состояний.</li></ul>"
+      },
+      {
+        title: "Этап 3. Создание компьютерной модели",
+        body: "<p>Формальная модель реализуется с помощью программных средств:</p><ul><li>написание программы на языке программирования (Python, C++);</li><li>создание расчётной таблицы и графиков в электронном табличном процессоре (Excel / LibreOffice Calc);</li><li>использование специализированных сред моделирования и САПР (КОМПАС-3D, AnyLogic).</li></ul>"
+      },
+      {
+        title: "Этап 4. Компьютерный эксперимент",
+        body: "<p>Выполняется в два подэтапа:</p><ul><li><strong>Тестирование:</strong> запуск модели на контрольных данных с заранее известным ответом, чтобы убедиться в отсутствии ошибок в формулах и коде.</li><li><strong>Проведение расчётов по плану эксперимента:</strong> многократное изменение входных параметров и фиксация результатов в таблицах и графиках.</li></ul>"
+      },
+      {
+        title: "Этап 5. Анализ результатов и корректировка модели",
+        body: "<p>Полученные данные сопоставляют с целью исследования и реальными наблюдениями.</p><ul><li>Если модель <strong>адекватна</strong> — формулируются выводы и принимается практическое решение.</li><li>Если выявлены расхождения с реальностью — исследователь <strong>возвращается на предыдущие этапы</strong> (уточняет формулы, добавляет неучтённые факторы, например сопротивление воздуха).</li></ul>"
+      },
+      {
+        title: "Ключевые понятия: верификация и адекватность",
+        body: "<ul><li><strong>Верификация (тестирование):</strong> проверка того, что компьютерная программа работает без ошибок и точно реализует математические формулы.</li><li><strong>Адекватность модели:</strong> степень соответствия результатов моделирования реальному поведению объекта в рамках поставленной цели.</li></ul>"
+      }
+    ];
+
+    function selectMindNode(index, btnEl) {
+      document.querySelectorAll('#mindmapNodes .mm-node').forEach(function(b) {
+        b.classList.remove('selected');
+      });
+      if (btnEl) btnEl.classList.add('selected');
+      var item = mindNodesData[index];
+      document.getElementById('mmDetailBox').innerHTML = "<h4>" + item.title + "</h4>" + item.body;
+    }
+
+    // Stage 2: Practical Work #6 — Switch Labs
+    function openLab(key, btnEl) {
+      document.querySelectorAll('#labTabs .step-chip').forEach(function(b) {
+        b.classList.remove('active');
+      });
+      if (btnEl) btnEl.classList.add('active');
+      document.querySelectorAll('.lab-panel').forEach(function(p) {
+        p.classList.remove('active');
+      });
+      document.getElementById('lab-' + key).classList.add('active');
+    }
+
+    // MODEL 1: PHYSICS (Ballistics, g = 10 m/s^2)
+    function runPhysModel() {
+      var v0 = Number(document.getElementById('physV0').value);
+      var deg = Number(document.getElementById('physAng').value);
+      document.getElementById('physV0Val').textContent = v0;
+      document.getElementById('physAngVal').textContent = deg;
+
+      var g = 10.0;
+      var rad = deg * Math.PI / 180;
+      var T = (2 * v0 * Math.sin(rad)) / g;
+      var H = (v0 * v0 * Math.sin(rad) * Math.sin(rad)) / (2 * g);
+      var L = (v0 * v0 * Math.sin(2 * rad)) / g;
+
+      document.getElementById('physL').textContent = L.toFixed(1).replace('.', ',') + ' м';
+      document.getElementById('physH').textContent = H.toFixed(1).replace('.', ',') + ' м';
+      document.getElementById('physT').textContent = T.toFixed(2).replace('.', ',') + ' с';
+
+      // Draw SVG trajectory (fixed world: max X = 170 m, max Y = 85 m)
+      var W = 640, Hpx = 230;
+      var padL = 46, padB = 34, padR = 24, padT = 20;
+      var plotW = W - padL - padR;
+      var plotH = Hpx - padT - padB;
+      var maxX = 165, maxY = 80;
+
+      function sx(x) { return padL + (x / maxX) * plotW; }
+      function sy(y) { return Hpx - padB - (y / maxY) * plotH; }
+
+      var pts = [];
+      for (var i = 0; i <= 50; i++) {
+        var ti = (T * i) / 50;
+        var xi = v0 * Math.cos(rad) * ti;
+        var yi = v0 * Math.sin(rad) * ti - 0.5 * g * ti * ti;
+        if (yi < 0) yi = 0;
+        pts.push(sx(xi).toFixed(1) + ',' + sy(yi).toFixed(1));
+      }
+
+      var apexX = sx(L / 2), apexY = sy(H);
+      var landX = sx(L), landY = sy(0);
+
+      var grid = '';
+      for (var gx = 0; gx <= 160; gx += 40) {
+        var px = sx(gx);
+        grid += '<line x1="' + px.toFixed(1) + '" y1="' + padT + '" x2="' + px.toFixed(1) + '" y2="' + sy(0) + '" stroke="#e2e8f0" stroke-width="1"/>';
+        grid += '<text x="' + px.toFixed(1) + '" y="' + (Hpx - 12) + '" text-anchor="middle" fill="#64748b" font-size="11">' + gx + ' м</text>';
+      }
+      for (var gy = 0; gy <= 80; gy += 20) {
+        var py = sy(gy);
+        grid += '<line x1="' + padL + '" y1="' + py.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + py.toFixed(1) + '" stroke="#e2e8f0" stroke-width="1"/>';
+        grid += '<text x="' + (padL - 8) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="end" fill="#64748b" font-size="11">' + gy + '</text>';
+      }
+
+      var svg = '<svg viewBox="0 0 ' + W + ' ' + Hpx + '" width="' + W + '" height="' + Hpx + '">' +
+        grid +
+        '<line x1="' + padL + '" y1="' + sy(0) + '" x2="' + (W - padR) + '" y2="' + sy(0) + '" stroke="#334155" stroke-width="2"/>' +
+        '<line x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + sy(0) + '" stroke="#334155" stroke-width="2"/>' +
+        '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-linecap="round"/>' +
+        '<line x1="' + apexX.toFixed(1) + '" y1="' + apexY.toFixed(1) + '" x2="' + apexX.toFixed(1) + '" y2="' + sy(0) + '" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4,3"/>' +
+        '<circle cx="' + apexX.toFixed(1) + '" cy="' + apexY.toFixed(1) + '" r="5" fill="#d97706"/>' +
+        '<text x="' + apexX.toFixed(1) + '" y="' + Math.max(14, apexY - 8).toFixed(1) + '" text-anchor="middle" fill="#b45309" font-size="11" font-weight="bold">H = ' + H.toFixed(1) + ' м</text>' +
+        '<circle cx="' + landX.toFixed(1) + '" cy="' + landY.toFixed(1) + '" r="6" fill="#15803d"/>' +
+        '<text x="' + Math.min(W - 42, landX).toFixed(1) + '" y="' + (landY - 10).toFixed(1) + '" text-anchor="middle" fill="#15803d" font-size="11" font-weight="bold">L = ' + L.toFixed(1) + ' м</text>' +
+      '</svg>';
+      document.getElementById('physSvgBox').innerHTML = svg;
+    }
+
+    // MODEL 2: BIOLOGY (Logistic Population Growth)
+    function runBioModel() {
+      var n0 = Number(document.getElementById('bioN0').value);
+      var r = Number(document.getElementById('bioR').value);
+      var K = Number(document.getElementById('bioK').value);
+
+      document.getElementById('bioN0Val').textContent = n0;
+      document.getElementById('bioRVal').textContent = r.toFixed(1).replace('.', ',');
+      document.getElementById('bioKVal').textContent = K;
+
+      var vals = [n0];
+      var cur = n0;
+      for (var t = 1; t <= 15; t++) {
+        cur = cur + r * cur * (1 - cur / K);
+        if (cur < 0) cur = 0;
+        vals.push(cur);
+      }
+
+      document.getElementById('bioN5').textContent = Math.round(vals[5]);
+      document.getElementById('bioN10').textContent = Math.round(vals[10]);
+      document.getElementById('bioN15').textContent = Math.round(vals[15]);
+
+      var W = 640, Hpx = 230;
+      var padL = 50, padB = 34, padR = 24, padT = 22;
+      var plotW = W - padL - padR;
+      var plotH = Hpx - padT - padB;
+      var maxY = 850;
+
+      function sx(t) { return padL + (t / 15) * plotW; }
+      function sy(y) { return Hpx - padB - (Math.min(y, maxY) / maxY) * plotH; }
+
+      var grid = '';
+      for (var gx = 0; gx <= 15; gx += 3) {
+        var px = sx(gx);
+        grid += '<line x1="' + px.toFixed(1) + '" y1="' + padT + '" x2="' + px.toFixed(1) + '" y2="' + sy(0) + '" stroke="#e2e8f0" stroke-width="1"/>';
+        grid += '<text x="' + px.toFixed(1) + '" y="' + (Hpx - 12) + '" text-anchor="middle" fill="#64748b" font-size="11">t=' + gx + '</text>';
+      }
+      for (var gy = 0; gy <= 800; gy += 200) {
+        var py = sy(gy);
+        grid += '<line x1="' + padL + '" y1="' + py.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + py.toFixed(1) + '" stroke="#e2e8f0" stroke-width="1"/>';
+        grid += '<text x="' + (padL - 8) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="end" fill="#64748b" font-size="11">' + gy + '</text>';
+      }
+
+      var pts = vals.map(function(v, idx) {
+        return sx(idx).toFixed(1) + ',' + sy(v).toFixed(1);
+      });
+      var dots = vals.map(function(v, idx) {
+        return '<circle cx="' + sx(idx).toFixed(1) + '" cy="' + sy(v).toFixed(1) + '" r="3.5" fill="#0f766e"/>';
+      }).join('');
+
+      var kY = sy(K);
+      var svg = '<svg viewBox="0 0 ' + W + ' ' + Hpx + '" width="' + W + '" height="' + Hpx + '">' +
+        grid +
+        '<line x1="' + padL + '" y1="' + sy(0) + '" x2="' + (W - padR) + '" y2="' + sy(0) + '" stroke="#334155" stroke-width="2"/>' +
+        '<line x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + sy(0) + '" stroke="#334155" stroke-width="2"/>' +
+        '<line x1="' + padL + '" y1="' + kY.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + kY.toFixed(1) + '" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4"/>' +
+        '<text x="' + (W - padR - 4) + '" y="' + (kY - 6).toFixed(1) + '" text-anchor="end" fill="#dc2626" font-size="12" font-weight="bold">Ёмкость среды K = ' + K + '</text>' +
+        '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#0f766e" stroke-width="3.2"/>' +
+        dots +
+      '</svg>';
+      document.getElementById('bioSvgBox').innerHTML = svg;
+    }
+
+    // MODEL 3: ECONOMICS (Simple vs Compound Interest)
+    function formatRub(val) {
+      return Math.round(val).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' \u20BD';
+    }
+
+    function runEconModel() {
+      var s0 = Number(document.getElementById('econS0').value);
+      var p = Number(document.getElementById('econP').value);
+      var T = Number(document.getElementById('econT').value);
+
+      document.getElementById('econS0Val').textContent = s0;
+      document.getElementById('econPVal').textContent = p;
+      document.getElementById('econTVal').textContent = T;
+
+      var simpleVals = [];
+      var compVals = [];
+      for (var y = 0; y <= T; y++) {
+        simpleVals.push(s0 * (1 + (p * y) / 100));
+        compVals.push(s0 * Math.pow(1 + p / 100, y));
+      }
+
+      var finalS = simpleVals[T];
+      var finalC = compVals[T];
+      var diff = finalC - finalS;
+
+      document.getElementById('econSimple').textContent = formatRub(finalS);
+      document.getElementById('econComp').textContent = formatRub(finalC);
+      document.getElementById('econDiff').textContent = '+' + formatRub(diff);
+
+      var W = 640, Hpx = 225;
+      var padL = 62, padB = 34, padR = 24, padT = 26;
+      var plotW = W - padL - padR;
+      var plotH = Hpx - padT - padB;
+      var maxY = Math.max(finalC * 1.12, s0 * 1.3);
+
+      function sx(y) { return padL + (T === 0 ? 0 : (y / T) * plotW); }
+      function sy(v) { return Hpx - padB - (v / maxY) * plotH; }
+
+      var ptsS = simpleVals.map(function(v, i) { return sx(i).toFixed(1) + ',' + sy(v).toFixed(1); });
+      var ptsC = compVals.map(function(v, i) { return sx(i).toFixed(1) + ',' + sy(v).toFixed(1); });
+
+      var xLabels = '';
+      for (var yi = 0; yi <= T; yi++) {
+        xLabels += '<line x1="' + sx(yi).toFixed(1) + '" y1="' + padT + '" x2="' + sx(yi).toFixed(1) + '" y2="' + sy(0) + '" stroke="#e2e8f0" stroke-width="1"/>';
+        xLabels += '<text x="' + sx(yi).toFixed(1) + '" y="' + (Hpx - 12) + '" text-anchor="middle" fill="#64748b" font-size="11">' + yi + ' г.</text>';
+      }
+
+      var svg = '<svg viewBox="0 0 ' + W + ' ' + Hpx + '" width="' + W + '" height="' + Hpx + '">' +
+        xLabels +
+        '<line x1="' + padL + '" y1="' + sy(0) + '" x2="' + (W - padR) + '" y2="' + sy(0) + '" stroke="#334155" stroke-width="2"/>' +
+        '<line x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + sy(0) + '" stroke="#334155" stroke-width="2"/>' +
+        '<text x="' + (padL - 6) + '" y="' + (sy(s0) + 4).toFixed(1) + '" text-anchor="end" fill="#64748b" font-size="10">' + s0 + '</text>' +
+        '<text x="' + (padL - 6) + '" y="' + (sy(finalC) + 4).toFixed(1) + '" text-anchor="end" fill="#15803d" font-size="10" font-weight="bold">' + Math.round(finalC) + '</text>' +
+        '<polyline points="' + ptsS.join(' ') + '" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="6,3"/>' +
+        '<polyline points="' + ptsC.join(' ') + '" fill="none" stroke="#15803d" stroke-width="3.5"/>' +
+        '<circle cx="' + sx(T).toFixed(1) + '" cy="' + sy(finalS).toFixed(1) + '" r="5" fill="#2563eb"/>' +
+        '<circle cx="' + sx(T).toFixed(1) + '" cy="' + sy(finalC).toFixed(1) + '" r="5.5" fill="#15803d"/>' +
+        '<rect x="' + (padL + 10) + '" y="10" width="14" height="4" fill="#15803d"/>' +
+        '<text x="' + (padL + 30) + '" y="16" fill="#15803d" font-size="11" font-weight="bold">Сложные проценты</text>' +
+        '<rect x="' + (padL + 165) + '" y="10" width="14" height="4" fill="#2563eb"/>' +
+        '<text x="' + (padL + 185) + '" y="16" fill="#2563eb" font-size="11" font-weight="bold">Простые проценты</text>' +
+      '</svg>';
+      document.getElementById('econSvgBox').innerHTML = svg;
+    }
+
+    // Stage 3 — Practice 1: Sequence of 5 Stages
+    const seqStepsCorrect = [
+      "1. Постановка задачи (определение цели и выделение существенных свойств)",
+      "2. Разработка информационной модели (формализация — формулы, схемы, таблицы)",
+      "3. Создание компьютерной модели (программирование, настройка ЭТ или среды)",
+      "4. Проведение компьютерного эксперимента (тестирование и серия прогонов)",
+      "5. Анализ результатов, проверка адекватности и корректировка модели"
+    ];
+    const seqShuffled = [
+      seqStepsCorrect[2],
+      seqStepsCorrect[0],
+      seqStepsCorrect[4],
+      seqStepsCorrect[1],
+      seqStepsCorrect[3]
+    ];
+    let selectedSeq = [];
+    let practiceSolved = [false, false, false];
+
+    function renderSeqTask() {
+      var pool = document.getElementById('seqPool');
+      pool.innerHTML = seqShuffled.map(function(text, idx) {
+        var cleanText = text.replace(/^\d+\.\s*/, '');
+        var already = (selectedSeq.indexOf(text) !== -1);
+        return '<button class="seq-btn" ' + (already ? 'disabled' : '') + ' onclick="chooseSeqStep(' + idx + ')">' + cleanText + '</button>';
+      }).join('');
+
+      var res = document.getElementById('seqResult');
+      if (selectedSeq.length === 0) {
+        res.innerHTML = '<p style="color: #64748b; font-size: 14px;">Пока не выбрано ни одного этапа. Нажмите на первый шаг выше.</p>';
+      } else {
+        res.innerHTML = selectedSeq.map(function(text, i) {
+          var cleanText = text.replace(/^\d+\.\s*/, '');
+          return '<div class="seq-selected-item">Этап ' + (i + 1) + ': ' + cleanText + '</div>';
+        }).join('');
+      }
+    }
+
+    function chooseSeqStep(shuffledIdx) {
+      var item = seqShuffled[shuffledIdx];
+      if (selectedSeq.indexOf(item) === -1) {
+        selectedSeq.push(item);
+        renderSeqTask();
+      }
+    }
+
+    function resetSeqTask() {
+      selectedSeq = [];
+      document.getElementById('seqFeedback').className = "feedback-box";
+      renderSeqTask();
+    }
+
+    function checkSeqTask() {
+      var fb = document.getElementById('seqFeedback');
+      if (selectedSeq.length < seqStepsCorrect.length) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Выберите все 5 этапов моделирования по порядку.";
+        return;
+      }
+      var isOk = selectedSeq.every(function(val, i) { return val === seqStepsCorrect[i]; });
+      if (isOk) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Безупречно! Все 5 этапов компьютерного моделирования собраны в правильном порядке.";
+        practiceSolved[0] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Порядок пока неточный. Начните с постановки задачи, затем формализация, компьютерная модель, эксперимент и финальный анализ результатов.";
+      }
+    }
+
+    // Stage 3 — Practice 2: Match Actions to Stages
+    const sortItemsData = [
+      { id: 0, text: "Запись формулы дальности полёта L = (v₀² · sin 2α) / g на листке", type: "s2" },
+      { id: 1, text: "Ввод формул в электронную таблицу Excel и настройка диаграммы", type: "s3" },
+      { id: 2, text: "Прогон готовой модели для углов 30°, 45°, 60° и запись результатов", type: "s4" },
+      { id: 3, text: "Сравнение расчётной дальности полёта с реальным броском мяча и решение учесть ветер", type: "s5" },
+      { id: 4, text: "Определение цели исследования и отбор существенных параметров объекта", type: "s1" }
+    ];
+    const userSortAnswers = {};
+
+    function renderSortTask() {
+      var container = document.getElementById('sortContainer');
+      container.innerHTML = sortItemsData.map(function(item) {
+        return '<div class="sort-item">' +
+          '<div class="sort-item-text">' + item.text + '</div>' +
+          '<div class="sort-btns">' +
+            '<button class="choice-pill" id="sort-' + item.id + '-s1" onclick="pickSort(' + item.id + ', \'s1\')">1. Постановка</button>' +
+            '<button class="choice-pill" id="sort-' + item.id + '-s2" onclick="pickSort(' + item.id + ', \'s2\')">2. Формализация</button>' +
+            '<button class="choice-pill" id="sort-' + item.id + '-s3" onclick="pickSort(' + item.id + ', \'s3\')">3. Комп. модель</button>' +
+            '<button class="choice-pill" id="sort-' + item.id + '-s4" onclick="pickSort(' + item.id + ', \'s4\')">4. Эксперимент</button>' +
+            '<button class="choice-pill" id="sort-' + item.id + '-s5" onclick="pickSort(' + item.id + ', \'s5\')">5. Анализ</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function pickSort(id, val) {
+      userSortAnswers[id] = val;
+      ['s1', 's2', 's3', 's4', 's5'].forEach(function(k) {
+        document.getElementById('sort-' + id + '-' + k).classList.toggle('picked', val === k);
+      });
+    }
+
+    function checkSortTask() {
+      var fb = document.getElementById('sortFeedback');
+      if (Object.keys(userSortAnswers).length < sortItemsData.length) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Выберите этап моделирования для всех 5 действий.";
+        return;
+      }
+      var correct = 0;
+      sortItemsData.forEach(function(item) {
+        if (userSortAnswers[item.id] === item.type) correct++;
+      });
+      if (correct === sortItemsData.length) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Отлично! Все 5 действий исследователя сопоставлены с этапами верно (5 из 5).";
+        practiceSolved[1] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Верно определено " + correct + " из 5. Помните: формулы на бумаге — формализация (2), ввод в Excel/код — компьютерная модель (3), серия запусков — эксперимент (4), проверка с реальностью — анализ (5).";
+      }
+    }
+
+    // Stage 3 — Practice 3: Lab Report Check
+    function checkReportTask() {
+      var p = document.getElementById('repPhys').value;
+      var b = document.getElementById('repBio').value;
+      var e = document.getElementById('repEcon').value.trim().replace(/\s+/g, '');
+      var fb = document.getElementById('reportFeedback');
+
+      if (!p || !b || !e) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Заполните все три вывода лабораторного отчёта по ПР № 6.";
+        return;
+      }
+
+      if (p === "45" && b === "K" && e === "12100") {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Лабораторный отчёт по ПР № 6 принят! 1) Макс. дальность при 45°; 2) популяция стабилизируется у ёмкости среды K; 3) 10 000 × 1,1² = 12 100 руб. (на 100 руб. больше простых процентов).";
+        practiceSolved[2] = true;
+      } else {
+        var hints = [];
+        if (p !== "45") hints.push("1) В баллистике без сопротивления воздуха максимум дальности при 45° (sin 90° = 1)");
+        if (b !== "K") hints.push("2) В логистической модели численность стремится к ёмкости среды K");
+        if (e !== "12100") hints.push("3) Через 1 год: 11 000 руб.; через 2 года: 11 000 × 1,1 = 12 100 руб.");
+        fb.className = "feedback-box err";
+        fb.textContent = "Проверьте выводы экспериментов: " + hints.join("; ") + ".";
+      }
+    }
+
+    // Stage 4: Quiz Data (7 questions, 9th grade)
+    const quizData = [
+      {
+        type: "single",
+        q: "1. На каком этапе компьютерного моделирования исследователь выделяет существенные для цели задачи свойства объекта и отбрасывает второстепенные?",
+        options: [
+          "На этапе постановки задачи (Этап 1)",
+          "На этапе проведения компьютерного эксперимента (Этап 4)",
+          "На этапе печати готовых графиков",
+          "На этапе выбора цвета интерфейса программы"
+        ],
+        answer: 0,
+        explain: "Постановка задачи включает формулировку цели и анализ объекта с выделением существенных параметров."
+      },
+      {
+        type: "single",
+        q: "2. Как называется этап, на котором словесное описание объекта заменяется математическими формулами, уравнениями, таблицами или графами?",
+        options: [
+          "Тестирование",
+          "Формализация (разработка информационной модели)",
+          "Дефрагментация",
+          "Архивация"
+        ],
+        answer: 1,
+        explain: "Формализация — построение формальной информационной модели на языке математики, таблиц или схем."
+      },
+      {
+        type: "single",
+        q: "3. Что следует сделать на 5-м этапе моделирования, если результаты компьютерного эксперимента сильно расходятся с реальными наблюдениями (модель оказалась неадекватной)?",
+        options: [
+          "Изменить результаты реальных наблюдений, чтобы они совпали с программой",
+          "Вернуться на предыдущие этапы для уточнения модели (проверить формулы, добавить неучтённые факторы)",
+          "Увеличить размер шрифта в итоговом отчёте",
+          "Считать работу завершённой, так как программа запустилась без ошибок"
+        ],
+        answer: 1,
+        explain: "Процесс моделирования цикличен: при неадекватности модели возвращаются к корректировке информационной или компьютерной модели."
+      },
+      {
+        type: "multi",
+        q: "4. Выберите ДВЕ ситуации, в которых компьютерный эксперимент имеет решающее преимущество перед реальным (натурным) экспериментом:",
+        options: [
+          "Исследование аварийных режимов работы атомного реактора (опасность для жизни)",
+          "Прогноз изменений экосистемы или климата на 100 лет вперёд (слишком большая длительность)",
+          "Измерение длины школьной парты обычной линейкой",
+          "Взвешивание одного яблока на кухонных весах"
+        ],
+        answers: [0, 1],
+        explain: "Компьютерные модели незаменимы при исследовании опасных, сверхдолгих, сверхдорогих или недоступных в реальности процессов."
+      },
+      {
+        type: "single",
+        q: "5. В чём заключается цель тестирования (верификации) созданной компьютерной модели перед серией основных экспериментов?",
+        options: [
+          "Убедиться на контрольном примере с известным ответом, что в коде и формулах нет ошибок",
+          "Подобрать случайные значения параметров наугад",
+          "Удалить все математические формулы из программы",
+          "Ускорить интернет-соединение"
+        ],
+        answer: 0,
+        explain: "Тестирование на контрольных данных проверяет правильность программной реализации модели."
+      },
+      {
+        type: "number",
+        q: "6. В экономической модели вклада со сложными процентами начальная сумма S₀ = 20 000 руб., годовая ставка p = 10%, срок t = 2 года. Какая итоговая сумма (в рублях) получится на счёте? (Введите только число)",
+        validAnswers: ["24200"],
+        explain: "S = 20 000 × (1 + 0,1)² = 20 000 × 1,21 = 24 200 рублей."
+      },
+      {
+        type: "single",
+        q: "7. В физической модели баллистики (без сопротивления воздуха) тело бросили с одинаковой скоростью v₀ = 20 м/с сначала под углом 30°, а затем под углом 60°. Как соотносятся дальности полёта в этих двух опытах?",
+        options: [
+          "При 30° дальность в 2 раза больше, чем при 60°",
+          "При 60° дальность в 2 раза больше, чем при 30°",
+          "Дальности полёта одинаковы (так как sin 60° = sin 120°), но при 60° выше траектория",
+          "В обоих случаях тело упадёт в точку броска"
+        ],
+        answer: 2,
+        explain: "В формуле L = (v₀² · sin 2α) / g для углов 30° и 60° получаем sin(60°) = sin(120°) ≈ 0,866, поэтому дальность одинакова (~34,6 м)."
+      }
+    ];
+
+    function renderQuiz() {
+      var container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map(function(item, idx) {
+        var inputsHtml = "";
+        if (item.type === "single") {
+          inputsHtml = item.options.map(function(opt, oIdx) {
+            return '<label class="option-label">' +
+              '<input type="radio" name="q_' + idx + '" value="' + oIdx + '">' +
+              '<span>' + opt + '</span>' +
+            '</label>';
+          }).join('');
+        } else if (item.type === "multi") {
+          inputsHtml = item.options.map(function(opt, oIdx) {
+            return '<label class="option-label">' +
+              '<input type="checkbox" name="q_' + idx + '" value="' + oIdx + '">' +
+              '<span>' + opt + '</span>' +
+            '</label>';
+          }).join('');
+        } else if (item.type === "number") {
+          inputsHtml = '<input type="text" id="q_num_' + idx + '" class="text-input" placeholder="Введите число (например: 24200)">';
+        }
+        return '<div class="quiz-question" id="q_block_' + idx + '">' +
+          '<h4>' + item.q + '</h4>' +
+          inputsHtml +
+          '<div class="q-explain" id="q_exp_' + idx + '"></div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function gradeQuiz() {
+      var score = 0;
+
+      quizData.forEach(function(item, idx) {
+        var expEl = document.getElementById('q_exp_' + idx);
+        var isCorrect = false;
+
+        if (item.type === "single") {
+          var checked = document.querySelector('input[name="q_' + idx + '"]:checked');
+          if (checked && Number(checked.value) === item.answer) {
+            isCorrect = true;
+          }
+        } else if (item.type === "multi") {
+          var checkedNodes = Array.prototype.slice.call(document.querySelectorAll('input[name="q_' + idx + '"]:checked'));
+          var vals = checkedNodes.map(function(n) { return Number(n.value); }).sort(function(a, b) { return a - b; });
+          var expected = item.answers.slice().sort(function(a, b) { return a - b; });
+          if (vals.length === expected.length && vals.every(function(v, i) { return v === expected[i]; })) {
+            isCorrect = true;
+          }
+        } else if (item.type === "number") {
+          var raw = (document.getElementById('q_num_' + idx).value || "").trim().replace(/\s+/g, '').toLowerCase();
+          if (item.validAnswers.indexOf(raw) !== -1) {
+            isCorrect = true;
+          }
+        }
+
+        if (isCorrect) {
+          score++;
+          expEl.className = "q-explain correct";
+          expEl.innerHTML = "<strong>Верно!</strong> " + item.explain;
+        } else {
+          expEl.className = "q-explain wrong";
+          expEl.innerHTML = "<strong>Ошибка.</strong> " + item.explain;
+        }
+      });
+
+      var total = quizData.length;
+      var pct = Math.round((score / total) * 100);
+      var gradeText = "";
+      var gradeClass = "";
+
+      if (pct >= 85) {
+        gradeText = "Оценка: 5 (Отлично)";
+        gradeClass = "grade-5";
+      } else if (pct >= 70) {
+        gradeText = "Оценка: 4 (Хорошо)";
+        gradeClass = "grade-4";
+      } else if (pct >= 50) {
+        gradeText = "Оценка: 3 (Удовлетворительно)";
+        gradeClass = "grade-3";
+      } else {
+        gradeText = "Оценка: 2 (Нужно повторить материал)";
+        gradeClass = "grade-2";
+      }
+
+      var sName = document.getElementById('studentName').value.trim();
+      var sClass = document.getElementById('studentClass').value.trim() || "9 класс";
+      var practiceCount = practiceSolved.filter(Boolean).length;
+
+      document.getElementById('resClass').textContent = sClass;
+      if (sName) {
+        document.getElementById('resStudentName').textContent = sName;
+        document.getElementById('resStudentRow').style.display = "block";
+      } else {
+        document.getElementById('resStudentRow').style.display = "none";
+      }
+
+      document.getElementById('resPracticeStatus').textContent = practiceCount + " из 3 тренажёров выполнено";
+      document.getElementById('resScoreText').textContent = score + " из " + total + " баллов (" + pct + "%)";
+
+      var badge = document.getElementById('resGradeBadge');
+      badge.textContent = gradeText;
+      badge.className = "grade-badge " + gradeClass;
+
+      var resCard = document.getElementById('resultCard');
+      resCard.classList.add('visible');
+      resCard.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+      renderQuiz();
+      document.getElementById('resultCard').classList.remove('visible');
+    }
+
+    // Initialize interactive blocks on load
+    selectMindNode(0, document.querySelector('#mindmapNodes .mm-node'));
+    runPhysModel();
+    runBioModel();
+    runEconModel();
+    renderSeqTask();
+    renderSortTask();
+    renderQuiz();
+  </script>
+</body>
+</html>
